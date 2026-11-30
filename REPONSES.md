@@ -25,3 +25,18 @@ Ce dossier contient notamment :
 
 Il ne faut pas envoyer le dossier target sur GitHub, car il est généré automatiquement par Maven et peut être recréé à tout moment avec la commande mvn compile.
 
+
+    Partie 2
+Question 5 
+Cela nous a permis de constater qu'un mauvais mot de passe provoque une SQLException et un BUILD FAILURE.Ceux qui bloque la connection avec la base de donnees
+
+
+Question 6 Que se passe-t-il si on retire la dépendance mysql-connector-j du pom.xml ?
+
+    Si on retire la dépendance mysql-connector-j, le programme ne dispose plus du pilote JDBC necessaire pour communiquer avec MySQL.
+    java.sql.SQLException: No suitable driver found for jdbc:mysql://localhost:3306/isepcash...
+    Cette erreur signifie que Java ne trouve aucun pilote capable de gérer l'URL de connexion MySQL.
+    Il faut donc ajouter à nouveau la dépendance mysql-connector-j dans le fichier pom.xml pour permettre à Java de communiquer avec MySQL.
+
+    Qestion 7 Pourquoi ne faut-il jamais pousser un vrai mot de passe dans db.properties sur GitHub ?
+    C'est parce que faut jamais mettre certains de ces informations personnelles sur Github.Cela peut causer certains attaques on peut aussi acceder a ta bqse de donnees tout en modifiant ou supprimer des donnees.
