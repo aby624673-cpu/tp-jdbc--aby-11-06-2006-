@@ -1,3 +1,4 @@
+
 package sn.isep.isepcash;
 
 import java.io.IOException;
@@ -12,7 +13,7 @@ public class Main {
 
         ConnexionBD bd = ConnexionBD.depuisFichier("db.properties");
 
-        //partie 2 pour tester la connexion et vérifier la version de la base de données
+        // Partie 2 : tester la connexion
         try (Connection cx = bd.ouvrir()) {
             DatabaseMetaData meta = cx.getMetaData();
 
@@ -21,31 +22,59 @@ public class Main {
                     + meta.getDatabaseProductVersion());
         }
 
-        // Partie 3 : création de la table
         GestionComptes gestion = new GestionComptes(bd);
 
-        //gestion.creerTable(); table deja creer
-
-       
+        // Partie 3 : afficher les colonnes
         for (String colonne : gestion.colonnes()) {
             System.out.println(colonne);
         }
-        // Partie 4 : insertion des comptes
 
-        Compte compte1 = new Compte("771234567", "Awa Diop", "STD", 200000);
-        Compte compte2 = new Compte("781112233", "Moussa Fall", "PRM", 300000);
-        Compte compte3 = new Compte("701234500", "Fatou Sarr", "MAR", 15000);
-        Compte compte4 = new Compte("761010101", "Ibrahima Ndiaye", "STD", 0);
-        Compte compte5 = new Compte("751112222", "Khady Ba", "PRM", 0);
-        Compte compte6 = new Compte("771234567", "Doublon", "STD", 0);
+        // Partie 5 : afficher tous les comptes
+        System.out.println("\nTous les comptes :");
 
-        System.out.println(gestion.ajouter(compte1));
-        System.out.println(gestion.ajouter(compte2));
-        System.out.println(gestion.ajouter(compte3));
-        System.out.println(gestion.ajouter(compte4));
-        System.out.println(gestion.ajouter(compte5));
-        System.out.println(gestion.ajouter(compte6));
-        Compte compte7 = new Compte("791234567", "Ndeye N'Diaye", "STD", 50000);
-        System.out.println(gestion.ajouter(compte7));
+        for (Compte c : gestion.lister()) {
+            System.out.println(c);
         }
+
+        // Rechercher un compte existant
+        System.out.println("\nRecherche 781112233 :");
+        System.out.println(gestion.trouver("781112233"));
+
+        // Rechercher un compte inexistant
+        System.out.println("\nRecherche 700000000 :");
+        System.out.println(gestion.trouver("700000000"));
+
+        // Afficher les comptes STD
+        System.out.println("\nComptes STD :");
+
+        for (Compte c : gestion.listerParType("STD")) {
+            System.out.println(c);
+        }
+
+        // Afficher les comptes ayant un solde >= 100000
+        System.out.println("\nSolde >= 100000 :");
+
+        for (Compte c : gestion.soldeAuMoins(100000)) {
+            System.out.println(c);
+        }
+
+        // Statistiques par type
+        System.out.println("\nStatistiques par type :");
+
+        gestion.statistiquesParType().forEach((type, valeurs) -> {
+            System.out.println(type + " : "
+                    + valeurs[0] + " compte(s), "
+                    + valeurs[1] + " FCFA");
+        });
+        // Test de la gestion des doublons
+        Compte doublon = new Compte(
+            "771234567",
+            "Doublon",
+            "STD",
+            0
+        );
+
+System.out.println("Insertion du doublon : "
+        + gestion.ajouter(doublon));
+    }
 }

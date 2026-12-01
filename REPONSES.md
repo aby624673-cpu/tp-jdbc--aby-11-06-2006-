@@ -52,3 +52,10 @@ Question 6 Que se passe-t-il si on retire la dépendance mysql-connector-j du po
     Question 11
     Lorsqu'on ajoute  Ndeye N'Diaye avec l apostrophe, MySQL déclenche une exception SQLSyntaxErrorException.C'est parce que les apostrophe peut perturber les requetes SQL.Pour résoudre ce problème, il faut utiliser les requête préparée.
 
+        Partie 5
+    Question 1 Que se passe-t-il si on appelle rs.getString("numero") sans appeler rs.next() ?
+    Une exception SQLException se produit, car le curseur du ResultSet n'est pas encore positionné sur une ligne.
+    Question 2 Pourquoi if (rs.next()) suffit-il dans trouver() ?
+        Parce qu'on recherche un seul compte à partir de son clé primaire.Si le compte existe, rs.next() retourne true et sinon rs.next() retourne false.
+    Question 3 Pourquoi utiliser SUM() en SQL plutôt que de calculer la somme en Java ?
+        Parce que MySQL effectue directement le calcul avec sa fonction SUM() sur les données de la base.
