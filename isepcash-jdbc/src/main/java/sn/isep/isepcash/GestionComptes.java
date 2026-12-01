@@ -56,4 +56,14 @@ public class GestionComptes {
 
         return resultat;
     }
+    public boolean ajouter(Compte c) throws SQLException {
+
+    String sql = "INSERT INTO compte (numero, titulaire, type, solde) VALUES ('"
+            + c.getNumero() + "', '"
+            + c.getTitulaire() + "', '"
+            + c.getType() + "', "
+            + c.getSolde() + ")";
+
+    return executer(sql) > 0;
+    }
 }

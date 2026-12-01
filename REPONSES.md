@@ -46,5 +46,9 @@ Question 6 Que se passe-t-il si on retire la dépendance mysql-connector-j du po
         on verifie d'abord si lq table comte existe avant de le creer.Si la table existe on le supprime et on cree a nouveau la table compte.
     Qestion 9 Pourquoi colonnes() utilise-t-elle executeQuery et pas executeUpdate ?            
         Parce que SHOW COLUMNS FROM compte renvoie les lignes obtenues (ResultSet ) de la table compte et la fonction colonnes() execute une requete avec SHOW.Alors que pour executeUpdate elle execute des requetes avec CREATE , DROP, UPDATE , DELETE, ALTER, INSERT et renvoie le nombre de lignes touchees.
-
+        Parie 4
+    Question 10
+        Le doublon indique que le numero de telephone inserer existe deja car ici dans la table compte c'est le numero qui est le cle primaire et un cle primaire doit etre unique pqs de repetition.L'exception signqle est le SQLIntegrityConstraintViolationException.
+    Question 11
+    Lorsqu'on ajoute  Ndeye N'Diaye avec l apostrophe, MySQL déclenche une exception SQLSyntaxErrorException.C'est parce que les apostrophe peut perturber les requetes SQL.Pour résoudre ce problème, il faut utiliser les requête préparée.
 
