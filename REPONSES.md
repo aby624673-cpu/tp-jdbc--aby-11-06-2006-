@@ -40,3 +40,11 @@ Question 6 Que se passe-t-il si on retire la dépendance mysql-connector-j du po
 
     Qestion 7 Pourquoi ne faut-il jamais pousser un vrai mot de passe dans db.properties sur GitHub ?
     C'est parce que faut jamais mettre certains de ces informations personnelles sur Github.Cela peut causer certains attaques on peut aussi acceder a ta bqse de donnees tout en modifiant ou supprimer des donnees.
+
+        Partie 3 
+    Question 8 — Pourquoi commencer par DROP TABLE IF EXISTS ?
+        on verifie d'abord si lq table comte existe avant de le creer.Si la table existe on le supprime et on cree a nouveau la table compte.
+    Qestion 9 Pourquoi colonnes() utilise-t-elle executeQuery et pas executeUpdate ?            
+        Parce que SHOW COLUMNS FROM compte renvoie les lignes obtenues (ResultSet ) de la table compte et la fonction colonnes() execute une requete avec SHOW.Alors que pour executeUpdate elle execute des requetes avec CREATE , DROP, UPDATE , DELETE, ALTER, INSERT et renvoie le nombre de lignes touchees.
+
+
