@@ -53,9 +53,17 @@ Question 6 Que se passe-t-il si on retire la dépendance mysql-connector-j du po
     Lorsqu'on ajoute  Ndeye N'Diaye avec l apostrophe, MySQL déclenche une exception SQLSyntaxErrorException.C'est parce que les apostrophe peut perturber les requetes SQL.Pour résoudre ce problème, il faut utiliser les requête préparée.
 
         Partie 5
-    Question 1 Que se passe-t-il si on appelle rs.getString("numero") sans appeler rs.next() ?
+    Question 12 Que se passe-t-il si on appelle rs.getString("numero") sans appeler rs.next() ?
     Une exception SQLException se produit, car le curseur du ResultSet n'est pas encore positionné sur une ligne.
-    Question 2 Pourquoi if (rs.next()) suffit-il dans trouver() ?
+    Question 13 Pourquoi if (rs.next()) suffit-il dans trouver() ?
         Parce qu'on recherche un seul compte à partir de son clé primaire.Si le compte existe, rs.next() retourne true et sinon rs.next() retourne false.
-    Question 3 Pourquoi utiliser SUM() en SQL plutôt que de calculer la somme en Java ?
+    Question 14 Pourquoi utiliser SUM() en SQL plutôt que de calculer la somme en Java ?
         Parce que MySQL effectue directement le calcul avec sa fonction SUM() sur les données de la base.
+
+         Partie 6
+
+    Question 15: Pourquoi utiliser solde = solde + 50000 plutôt que de lire   le solde en Java, de faire l'addition puis de réécrire le résultat ?
+        Cette méthode permet de réaliser directement le calcul dans la base de données. Elle évite de faire plusieurs opérations (lecture, calcul et écriture) et réduit les risques de problèmes lorsque plusieurs utilisateurs modifient le même compte enconre et encore .
+
+    Question 16: Que se passerait-il si on oubliait la clause WHERE dans bonusParType ? Comment la valeur retournée permettrait-elle de le savoir ?
+        Sans WHERE, le bonus serait ajouté au solde de tous les comptes au lieu des seuls comptes du type demandé. La méthode retournerait le nombre total de comptes modifiés. On pourrait donc détecter une anomalie en comparant ce nombre au nombre de comptes du type concerné.

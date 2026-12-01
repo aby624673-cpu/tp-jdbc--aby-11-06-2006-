@@ -23,6 +23,38 @@ public class Main {
         }
 
         GestionComptes gestion = new GestionComptes(bd);
+        // PARTIE 6 : UPDATE
+
+        System.out.println("\n--- Partie 6 : UPDATE ---");
+
+        // 1. Dépôt de 50 000 FCFA
+        System.out.println("Depot sur 761010101 : "
+                + gestion.deposer("761010101", 50000)
+                + " ligne(s)");
+
+        // 2. Dépôt sur un compte inexistant
+        System.out.println("Depot sur 700000000 : "
+                + gestion.deposer("700000000", 50000)
+                + " ligne(s)");
+
+        // 3. Changement de titulaire
+        System.out.println("Nouveau titulaire : "
+                + gestion.changerTitulaire(
+                        "701234500",
+                        "Fatou Sarr Diallo")
+                + " ligne(s)");
+
+        // 4. Bonus de 1 000 FCFA pour les comptes PRM
+        System.out.println("Bonus PRM : "
+                + gestion.bonusParType("PRM", 1000)
+                + " ligne(s)");
+
+        // 5. Afficher tous les comptes après les modifications
+        System.out.println("\nComptes après UPDATE :");
+
+        for (Compte c : gestion.lister()) {
+            System.out.println(c);
+        }
 
         // Partie 3 : afficher les colonnes
         for (String colonne : gestion.colonnes()) {

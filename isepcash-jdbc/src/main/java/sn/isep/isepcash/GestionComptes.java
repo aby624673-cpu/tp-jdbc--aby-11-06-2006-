@@ -75,6 +75,40 @@ public class GestionComptes {
     return executer(sql) > 0;
     }
 
+// PARTIE 6 : UPDATE
+
+// 1. Déposer de l'argent sur un compte
+public int deposer(String numero, long montant) throws SQLException {
+
+    String sql = "UPDATE compte SET solde = solde + "
+            + montant
+            + " WHERE numero = '" + numero + "'";
+
+    return executer(sql);
+}
+
+// 2. Changer le titulaire d'un compte
+    public int changerTitulaire(String numero, String titulaire)
+            throws SQLException {
+
+        String sql = "UPDATE compte SET titulaire = '"
+            + titulaire
+            + "' WHERE numero = '" + numero + "'";
+
+        return executer(sql);
+    }
+
+// 3. Ajouter un bonus à tous les comptes d'un type
+public int bonusParType(String type, long bonus) throws SQLException {
+
+    String sql = "UPDATE compte SET solde = solde + "
+            + bonus
+            + " WHERE type = '" + type + "'";
+
+    return executer(sql);
+}
+
+
     // PARTIE 5 : SELECT
 
     private List<Compte> selectionner(String sql) throws SQLException {
