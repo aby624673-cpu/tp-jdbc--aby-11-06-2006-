@@ -23,38 +23,40 @@ public class Main {
         }
 
         GestionComptes gestion = new GestionComptes(bd);
-        // PARTIE 6 : UPDATE
 
+        /*
+         * PARTIE 6 : UPDATE
+         * Désactivée temporairement pour ne pas modifier
+         * une nouvelle fois les soldes.
+         */
+
+        /*
         System.out.println("\n--- Partie 6 : UPDATE ---");
 
-        // 1. Dépôt de 50 000 FCFA
         System.out.println("Depot sur 761010101 : "
                 + gestion.deposer("761010101", 50000)
                 + " ligne(s)");
 
-        // 2. Dépôt sur un compte inexistant
         System.out.println("Depot sur 700000000 : "
                 + gestion.deposer("700000000", 50000)
                 + " ligne(s)");
 
-        // 3. Changement de titulaire
         System.out.println("Nouveau titulaire : "
                 + gestion.changerTitulaire(
                         "701234500",
                         "Fatou Sarr Diallo")
                 + " ligne(s)");
 
-        // 4. Bonus de 1 000 FCFA pour les comptes PRM
         System.out.println("Bonus PRM : "
                 + gestion.bonusParType("PRM", 1000)
                 + " ligne(s)");
 
-        // 5. Afficher tous les comptes après les modifications
         System.out.println("\nComptes après UPDATE :");
 
         for (Compte c : gestion.lister()) {
             System.out.println(c);
         }
+        */
 
         // Partie 3 : afficher les colonnes
         for (String colonne : gestion.colonnes()) {
@@ -98,15 +100,46 @@ public class Main {
                     + valeurs[0] + " compte(s), "
                     + valeurs[1] + " FCFA");
         });
+
         // Test de la gestion des doublons
         Compte doublon = new Compte(
-            "771234567",
-            "Doublon",
-            "STD",
-            0
+                "771234567",
+                "Doublon",
+                "STD",
+                0
         );
 
-System.out.println("Insertion du doublon : "
-        + gestion.ajouter(doublon));
+        System.out.println("Insertion du doublon : "
+                + gestion.ajouter(doublon));
+
+     
+        // PARTIE 7 : DELETE
+        
+
+        System.out.println("\n--- Partie 7 : DELETE ---");
+
+        // 1. Supprimer le compte 751112222
+        System.out.println("Suppression 751112222 : "
+                + gestion.supprimer("751112222")
+                + " ligne(s)");
+
+        // 2. Essayer de supprimer une deuxième fois
+        System.out.println("Suppression 751112222 : "
+                + gestion.supprimer("751112222")
+                + " ligne(s)");
+
+        // 3. Retirer 15 000 FCFA du compte MAR
+        gestion.deposer("701234500", -15000);
+
+        // 4. Supprimer les comptes dont le solde est nul
+        System.out.println("Soldes nuls supprimes : "
+                + gestion.supprimerSoldesNuls());
+
+        // 5. Afficher les comptes restants
+        System.out.println("\nComptes restants :");
+
+        for (Compte c : gestion.lister()) {
+            System.out.println(c);
+        }
     }
 }

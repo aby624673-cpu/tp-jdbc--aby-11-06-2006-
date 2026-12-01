@@ -98,15 +98,33 @@ public int deposer(String numero, long montant) throws SQLException {
         return executer(sql);
     }
 
-// 3. Ajouter un bonus à tous les comptes d'un type
-public int bonusParType(String type, long bonus) throws SQLException {
+    // 3. Ajouter un bonus à tous les comptes d'un type
+    public int bonusParType(String type, long bonus) throws SQLException {
 
-    String sql = "UPDATE compte SET solde = solde + "
-            + bonus
-            + " WHERE type = '" + type + "'";
+        String sql = "UPDATE compte SET solde = solde + "
+                + bonus
+                + " WHERE type = '" + type + "'";
 
-    return executer(sql);
-}
+            return executer(sql);
+        }
+        // PARTIE 7 : DELETE
+
+    // Supprimer un compte à partir de son numéro
+    public int supprimer(String numero) throws SQLException {
+
+        String sql = "DELETE FROM compte WHERE numero = '"
+                + numero + "'";
+
+        return executer(sql);
+    }
+
+    //  Supprimer tous les comptes dont le solde est nul
+    public int supprimerSoldesNuls() throws SQLException {
+
+        String sql = "DELETE FROM compte WHERE solde = 0";
+
+        return executer(sql);
+    }
 
 
     // PARTIE 5 : SELECT

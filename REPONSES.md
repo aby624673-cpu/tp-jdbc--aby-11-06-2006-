@@ -67,3 +67,11 @@ Question 6 Que se passe-t-il si on retire la dépendance mysql-connector-j du po
 
     Question 16: Que se passerait-il si on oubliait la clause WHERE dans bonusParType ? Comment la valeur retournée permettrait-elle de le savoir ?
         Sans WHERE, le bonus serait ajouté au solde de tous les comptes au lieu des seuls comptes du type demandé. La méthode retournerait le nombre total de comptes modifiés. On pourrait donc détecter une anomalie en comparant ce nombre au nombre de comptes du type concerné.
+        Partie 7
+        Question 17: Quelle est la différence entre DELETE, TRUNCATE et DROP ?
+             -DELETE FROM compte : supprime les lignes, mais conserve la      structure de la table.
+            - TRUNCATE TABLE compte : vide toute la table, mais conserve sa structure.
+            - DROP TABLE compte : supprime complètement la table et sa structure.
+        Question 18: Quelle précaution prendre avant un DELETE avec un WHERE complexe ?
+            Exécuter d'abord un SELECT avec la même condition pour vérifier les lignes concernées 
+                SELECT * FROM compte WHERE solde = 0;Cela nous permet de verifier les comptes qui seront supprimes
