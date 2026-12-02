@@ -217,4 +217,28 @@ public int deposer(String numero, long montant) throws SQLException {
 
         return statistiques;
     }
+    // PARTIE 8 : ALTER TABLE
+
+    //  Ajouter une colonne
+    public void ajouterColonne(String definition) throws SQLException {
+        String sql = "ALTER TABLE compte ADD COLUMN " + definition;
+        executer(sql);
+    }
+    // 2. Modifier une colonne
+    public void modifierColonne(String definition) throws SQLException {
+        String sql = "ALTER TABLE compte MODIFY COLUMN " + definition;
+        executer(sql);
+    }
+        // 3. Renommer une colonne
+    public void renommerColonne(String ancien, String nouveau)
+            throws SQLException {
+        String sql = "ALTER TABLE compte RENAME COLUMN "
+                + ancien + " TO " + nouveau;
+        executer(sql);
+    }
+    // 4. Supprimer une colonne
+    public void supprimerColonne(String nom) throws SQLException {
+        String sql = "ALTER TABLE compte DROP COLUMN " + nom;
+        executer(sql);
+    }
 }

@@ -73,5 +73,5 @@ Question 6 Que se passe-t-il si on retire la dépendance mysql-connector-j du po
             - TRUNCATE TABLE compte : vide toute la table, mais conserve sa structure.
             - DROP TABLE compte : supprime complètement la table et sa structure.
         Question 18: Quelle précaution prendre avant un DELETE avec un WHERE complexe ?
-            Exécuter d'abord un SELECT avec la même condition pour vérifier les lignes concernées 
+            Exécuter d'abord un SELECT avec la même condition pour vérifier les lignes concernees 
                 SELECT * FROM compte WHERE solde = 0;Cela nous permet de verifier les comptes qui seront supprimes
